@@ -39,7 +39,7 @@ async function customerLoad(){
  const r=await db.from('prenotazioni').select('id,offerta_id,codice,codice_breve,titolo_offerta,importo,stato,modalita_test').eq('cliente_id',user.id).eq('modello_economico','business');
  if(version!==customerVersion||!signedIn)return;if(r.error)throw Error(r.error.message);
  const el=$('customerList');el.replaceChildren();if(!r.data.length)show(el,'Nessuna prenotazione');
- for(const x of r.data){const a=document.createElement('article');a.className='offer';el.append(a);bookingSummary(a,x,x.titolo_offerta||'Offerta');if(x.stato==='in_attesa'&&x.modalita_test===true){const p=document.createElement('p');p.style.overflowWrap='anywhere';p.className='shortCode';p.textContent='Codice: '+formatCode(x.codice_breve||x.codice);a.append(p);const b=document.createElement('button');b.textContent='Annulla prenotazione';b.onclick=()=>cancelBooking(x,b);a.append(b);}}
+ for(const x of r.data){const a=document.createElement('article');a.className='offer';el.append(a);bookingSummary(a,x,x.titolo_offerta||'Offerta');if(x.stato==='in_attesa'&&x.modalita_test===true){const p=document.createElement('p');p.style.overflowWrap='anywhere';p.className='shortCode';p.textContent='Codice: '+formatCode(x.codice_breve||x.codice);a.append(p);const b=document.createElement('button');b.textContent='Annulla prenotazione';b.onclick=()=>cancelBooking(x,b);a.append(b);}if(x.offerta_id)addReport(a,'offerta_id',x.offerta_id,'Segnala un problema');}
 }
 const customerError=e=>$('customerStatus').textContent=e.message;
 async function cancelBooking(x,b){
